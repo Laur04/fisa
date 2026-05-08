@@ -1,0 +1,12 @@
+[[source]]
+name = "pypi"
+url = "https://pypi.org/simple"
+verify_ssl = true
+
+[packages]
+django = "~=3.2.14"
+gunicorn = "~=20.1.0"
+requests = "~=2.26.0"
+
+[pipenv]
+allow_prereleases = true

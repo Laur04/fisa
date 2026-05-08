@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+{% load static %}
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>FISA</title>
+
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+        <script src="https://use.fontawesome.com/5af5efc5b7.js"></script>
+
+        <link rel="stylesheet" href="{% static 'css/base.css' %}">
+        <style>
+            html, body {
+                min-height: 100%;
+            }
+
+            body, input { 
+                padding: 0;
+                margin: 0;
+                outline: none;
+                font-family: Roboto, Arial, sans-serif;
+                font-size: 14px;
+                color: #667;
+                line-height: 22px;
+            }
+
+            .main-block {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 3px;
+            }
+
+            form {
+                width: 100%;
+                padding: 20px;
+                box-shadow: 0 2px 5px #ccc; 
+                background: #fff;
+            }
+            
+            input {
+                width: calc(100% - 10px);
+                padding: 5px;
+                border-radius: 3px;
+                border: 1px solid #ccc;
+                vertical-align: middle;
+            }
+
+            th, td {
+                width: 15%;
+                padding: 15px 0;
+                border-bottom: 1px solid #ccc;
+                text-align: center;
+                vertical-align: unset;
+                line-height: 18px;
+                font-weight: 400;
+                word-break: break-all;
+            }
+
+            .first-col {
+                width: 24%;
+                text-align: left;
+            }
+            
+            table {
+                width: 100%;
+            }
+                
+            .btn-block {
+                margin-top: 20px;
+                text-align: center;
+            }
+                
+            @media (min-width: 568px) {
+                th, td {
+                    word-break: keep-all;
+                }
+            }
+
+            .header {
+                background-color: #312058;
+                text-align: center;
+                font-size: 40px;
+                padding-top: 25px;
+                font-weight: bold;
+                color: white;
+                height: 80px;
+            }
+            
+            .result {
+                padding-top: 20px;
+                font-size: 35px;
+                font-weight: bold;
+                color: #4e3783;
+            }
+
+            .radio label {
+                color: #fff;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <p>Digital Survellance or No Digital Survellance?</p>
+        </div>
+        <div class="main-block">
+            <form method="post">
+                {% if spass_output %}
+                    <div class="result">
+                        <p>Result: <em>{{ spass_output }}</em></p>
+                    </div>
+                {% endif %}
+                {% csrf_token %}
+                <table>
+                    <tr>
+                        <th class="first-col"></th>
+                        <th>Yes</th>
+                        <th>No</th>
+                    </tr>
+                    {% for field in form %}
+                        <tr>
+                            <td class="first-col">{{ field.label }}</td>
+                            {% for radio in field %}
+                                <td class="radio">{{ radio }}</td>
+                            {% endfor %}
+                        </tr>
+                    {% endfor %}
+                </table>
+                <p>**For the purposes of these questions, “senders” refers to the senders that are located in the US, and “intended receivers” refers to the intended receivers located in the US</p>
+                <div class="btn-block">
+                    <input class="btn mm-btn" type="submit" value="Submit">
+                </div>
+            </form>
+        </div>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    </body>
+</html>
